@@ -58,7 +58,12 @@ pip install -e .
 
 ### 2. Unpack or Point to the Reproducibility Data Bundle
 
-Unpack the companion `doe-gems-prize-repro-data` archive into `./data` (or pass `--data-dir /path/to/doe-gems-prize-repro-data`). Every file in the bundle is listed with its exact byte size and SHA-256 checksum in `MANIFEST_SHA256.json`:
+Extract `doe-gems-prize-repro-data.zip` (`4.85 GiB` / `5,206,564,391` bytes, `sha256: fcf02027920d96d88dfb7d4c3d581036b302f63797d32ed0a578996454a46d72`) directly in the repository root—all archive entries are rooted under `data/` (or unpack anywhere and pass `--data-dir /path/to/data`). Every file inside is also listed with its exact byte size and SHA-256 checksum in `data/MANIFEST_SHA256.json`:
+
+```bash
+sha256sum doe-gems-prize-repro-data.zip   # expects fcf02027920d96d88dfb7d4c3d581036b302f63797d32ed0a578996454a46d72
+unzip doe-gems-prize-repro-data.zip
+```
 
 ```text
 data/
