@@ -1,0 +1,25 @@
+# Large data, model weights, and build outputs
+data/
+outputs/
+work/
+repro_data_bundle/
+*.tif
+*.npy
+*.npz
+*.pt
+*.gpkg
+*.geojson
+*.zip
+
+# Python & IDE
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
