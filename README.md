@@ -2,6 +2,8 @@
 
 End-to-end deterministic code repository reproducing our selected submission **`id-333234`** (**`22,321` predicted fault pixels**, public score **`0.4138`**, ~14th on Phase 1 private evaluation) for the **DOE Geologic Enhanced Mapping System (GEMS) Prize**.
 
+**DrivenData code link:** <https://github.com/Andrew-TraverseMT/doe-gems-prize-id-333234>
+
 - **Target Grid:** `3730 x 3292` cells at `100 m` resolution (`EPSG:32611`), `float32` binary values in `{0.0, 1.0}`, `0.0` on known USGS/INGENIOUS faults and outside the study boundary, `NaN` nodata tag, `deflate` compression.
 - **Exact Output Checksum (`id-333234`):**
   - Pixels: **`22,321`**
@@ -60,7 +62,7 @@ pip install -e .
 
 Download **`doe-gems-prize-repro-data.zip`** (`4.85 GiB` / `5,206,564,391` bytes, `sha256: fcf02027920d96d88dfb7d4c3d581036b302f63797d32ed0a578996454a46d72`) from Google Drive:
 
-- **Direct Download Link:** <https://drive.google.com/file/d/1biXwFgcMZytSt-XYSLcjC5BpiXZy2VGZ/view?usp=sharing>
+- **Share link:** <https://drive.google.com/file/d/1biXwFgcMZytSt-XYSLcjC5BpiXZy2VGZ/view?usp=drive_link>
 
 Or fetch directly from the command line (e.g., on a headless Linux server) using `gdown`, verify the SHA-256 checksum, and extract in the repository root—all archive entries are rooted under `data/` (or unpack anywhere and pass `--data-dir /path/to/data`). Every file inside is also listed with its exact byte size and SHA-256 checksum in `data/MANIFEST_SHA256.json`:
 

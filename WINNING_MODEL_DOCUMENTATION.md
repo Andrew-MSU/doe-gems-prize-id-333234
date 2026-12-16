@@ -69,7 +69,7 @@ Key pillars of our approach:
 ## 4. Reproducing `id-333234` and Generating Predictions on New Data
 
 0. **Download & Unpack the Staged Data & Model Checkpoints Bundle (`4.85 GiB`):**
-   - Google Drive: <https://drive.google.com/file/d/1biXwFgcMZytSt-XYSLcjC5BpiXZy2VGZ/view?usp=sharing>
+   - Share link: <https://drive.google.com/file/d/1biXwFgcMZytSt-XYSLcjC5BpiXZy2VGZ/view?usp=drive_link>
    - Expected `doe-gems-prize-repro-data.zip` SHA-256: `fcf02027920d96d88dfb7d4c3d581036b302f63797d32ed0a578996454a46d72`
    ```bash
    pip install gdown
