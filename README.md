@@ -2,7 +2,7 @@
 
 End-to-end deterministic code repository reproducing our selected submission **`id-333234`** (**`22,321` predicted fault pixels**, public score **`0.4138`**, ~14th on Phase 1 private evaluation) for the **DOE Geologic Enhanced Mapping System (GEMS) Prize**.
 
-**DrivenData code link:** <https://github.com/Andrew-TraverseMT/doe-gems-prize-id-333234>
+**DrivenData code link:** <https://github.com/Andrew-MSU/doe-gems-prize-id-333234>
 
 - **Target Grid:** `3730 x 3292` cells at `100 m` resolution (`EPSG:32611`), `float32` binary values in `{0.0, 1.0}`, `0.0` on known USGS/INGENIOUS faults and outside the study boundary, `NaN` nodata tag, `deflate` compression (zlib level 6).
 - **Exact Output Check (`id-333234`):**
