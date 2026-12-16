@@ -56,11 +56,18 @@ pip install -r requirements.txt
 pip install -e .
 ```
 
-### 2. Unpack or Point to the Reproducibility Data Bundle
+### 2. Download & Unpack the Reproducibility Data & Weights Bundle
 
-Extract `doe-gems-prize-repro-data.zip` (`4.85 GiB` / `5,206,564,391` bytes, `sha256: fcf02027920d96d88dfb7d4c3d581036b302f63797d32ed0a578996454a46d72`) directly in the repository root—all archive entries are rooted under `data/` (or unpack anywhere and pass `--data-dir /path/to/data`). Every file inside is also listed with its exact byte size and SHA-256 checksum in `data/MANIFEST_SHA256.json`:
+Download **`doe-gems-prize-repro-data.zip`** (`4.85 GiB` / `5,206,564,391` bytes, `sha256: fcf02027920d96d88dfb7d4c3d581036b302f63797d32ed0a578996454a46d72`) from Google Drive:
+
+- **Direct Download Link:** <https://drive.google.com/file/d/1biXwFgcMZytSt-XYSLcjC5BpiXZy2VGZ/view?usp=sharing>
+
+Or fetch directly from the command line (e.g., on a headless Linux server) using `gdown`, verify the SHA-256 checksum, and extract in the repository root—all archive entries are rooted under `data/` (or unpack anywhere and pass `--data-dir /path/to/data`). Every file inside is also listed with its exact byte size and SHA-256 checksum in `data/MANIFEST_SHA256.json`:
 
 ```bash
+pip install gdown
+gdown "https://drive.google.com/uc?id=1biXwFgcMZytSt-XYSLcjC5BpiXZy2VGZ" -O doe-gems-prize-repro-data.zip
+
 sha256sum doe-gems-prize-repro-data.zip   # expects fcf02027920d96d88dfb7d4c3d581036b302f63797d32ed0a578996454a46d72
 unzip doe-gems-prize-repro-data.zip
 ```
