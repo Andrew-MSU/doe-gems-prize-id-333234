@@ -2,9 +2,10 @@
 """One-command deterministic reproduction of DOE GEMS Prize Selected Submission `id-333234`.
 
 Target output invariants:
-  - Grid      : 3730 x 3292, 100 m, EPSG:32611, float32 in {0.0, 1.0}, NaN nodata, deflate
+  - Grid      : 3730 x 3292, 100 m, EPSG:32611, float32 in {0.0, 1.0}, NaN nodata, deflate (zlib level 6)
   - Pixels    : 22,321
-  - SHA-256   : 2eb5c9fc58c62c4d9acfe7219007cd8bc2edcdc05f75f8e1ebe6b39a2d42a5a0
+  - Pixel SHA : 04bc32d52c2c3af7208fcadd4f9afccf83469e785eb67144be9371505b121320
+  - File SHA  : 2eb5c9fc58c62c4d9acfe7219007cd8bc2edcdc05f75f8e1ebe6b39a2d42a5a0
 
 Usage:
   python reproduce_id333234.py --data-dir ./data --out ./outputs/submission_id333234_newonly.tif

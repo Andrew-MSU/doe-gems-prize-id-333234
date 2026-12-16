@@ -356,6 +356,7 @@ def run_full_pipeline_id333234(paths: DataPaths, out_tif: Path, *, expect_exact_
     loff_12k, _ = extract_model_lines(oof_off4, known, valid, target_px=12100, dk=dk)
     pc27_12k, _ = extract_model_lines(oof_pc27, known, valid, target_px=12100, dk=dk)
     ref12_12k, _ = extract_model_lines(oof_ref12, known, valid, target_px=12100, dk=dk)
+    # Staged proposal layers shipped in the data bundle. This command does not rebuild them.
     ours3_12k = read_mask(paths.base_layers_dir / "known_fault_model_3run_mean_lines.tif") & scored
     crest_lines = read_mask(paths.base_layers_dir / "filtered_surface_crest_lines.tif") & scored
     del oof_ref12

@@ -1,5 +1,7 @@
 numpy>=1.26,<3.0
 scipy>=1.11,<2.0
+# Submission GeoTIFFs are rewritten to zlib level-6 DEFLATE in gems_repro.io_utils,
+# so this range includes libdeflate-backed wheels (rasterio 1.5 / GDAL 3.12).
 rasterio>=1.3,<2.0
 scikit-image>=0.22,<1.0
 pandas>=2.1,<3.0

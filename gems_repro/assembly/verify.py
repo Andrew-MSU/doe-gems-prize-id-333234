@@ -7,8 +7,8 @@ from pathlib import Path
 import numpy as np
 import rasterio
 
-from gems_repro import TARGET_PIXELS, TARGET_SHA256
-from gems_repro.io_utils import GRID_EPSG, GRID_H, GRID_W, sha256_file
+from gems_repro import TARGET_PIXEL_SHA256, TARGET_PIXELS, TARGET_SHA256
+from gems_repro.io_utils import GRID_EPSG, GRID_H, GRID_W, sha256_file, sha256_pixels
 
 
 def verify_submission_geotiff(
@@ -52,15 +52,25 @@ def verify_submission_geotiff(
         assert int((pred & flat_mask).sum()) == 0, "Predicted pixel on flat basin floor!"
 
     px = int(pred.sum())
+    pixel_sha = sha256_pixels(arr)
     sha = sha256_file(sub_p)
     if expect_exact_id333234:
         assert px == TARGET_PIXELS, f"Pixel count {px} != expected {TARGET_PIXELS}"
-        assert sha == TARGET_SHA256, f"SHA-256 {sha} != expected {TARGET_SHA256}"
+        assert pixel_sha == TARGET_PIXEL_SHA256, (
+            f"Pixel SHA-256 {pixel_sha} != expected {TARGET_PIXEL_SHA256} (file SHA-256 {sha})"
+        )
+        assert sha == TARGET_SHA256, (
+            f"File SHA-256 {sha} != expected {TARGET_SHA256} "
+            f"(pixel SHA-256 {pixel_sha} matches; compressed bytes differ)"
+        )
 
     return {
         "file": str(sub_p),
         "bytes": sub_p.stat().st_size,
         "pixels": px,
+        "pixel_sha256": pixel_sha,
         "sha256": sha,
-        "exact_id333234_match": (px == TARGET_PIXELS and sha == TARGET_SHA256),
+        "exact_id333234_match": (
+            px == TARGET_PIXELS and pixel_sha == TARGET_PIXEL_SHA256 and sha == TARGET_SHA256
+        ),
     }

@@ -1,1 +1,1 @@
-"""Stage 2: Multi-physics favorability & base candidate strand pool utilities."""
+"""Stage 2: Strand centerline, shift, and dash operators used by assembly."""

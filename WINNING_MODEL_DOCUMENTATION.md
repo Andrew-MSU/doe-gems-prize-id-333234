@@ -29,8 +29,8 @@ Key pillars of our approach:
        │        (flat_ground, range_interior, incised river trenches)
        │
        ├──► Stage 2 (gems_repro.proposals)
-       │      • Multi-physics favorability & topographic-strike crest proposers (Argon, P5 v2, Humanstyle)
-       │      • Deduplicated 8-connected candidate strand pool (pool_strands.json) & shift/SCS renderers
+       │      • Staged proposal-layer GeoTIFFs and the deduplicated strand pool (pool_strands.json)
+       │      • Shift / side-centre-side / dash renderers in strand_pool.py
        │
        ├──► Stage 3 (gems_repro.models) — All 4-fold 25.6-km Spatial Block CV + 8x Dihedral TTA
        │      • LidarSeg-20m (L4, 4 seeds) & Off-Flat LidarSeg-20m (Loff4, 4 seeds)
@@ -57,7 +57,7 @@ Key pillars of our approach:
 - **Python:** `3.10–3.12` (`numpy`, `scipy`, `rasterio`, `scikit-image`, `pandas`, `lightgbm`, `scikit-learn`, `geopandas`, `shapely`, `pyproj`, `numba`, `torch`).
 - **Deterministic End-to-End Reproduction from Staged Features & OOF Maps (`reproduce_id333234.py`):**
   - Runs on **CPU only** (`16 GB` RAM minimum, `32 GB` recommended; zero GPU required).
-  - Wall-clock runtime: **~10–15 minutes** on a standard desktop CPU (single-threaded NumPy/SciPy/LightGBM settings enforced via `OMP_NUM_THREADS=1`, `MKL_NUM_THREADS=1`, `PYTHONHASHSEED=0` for bit-exact determinism).
+  - Wall-clock runtime: **about 14–20 minutes** on CPU with single-threaded NumPy/SciPy/LightGBM settings (`OMP_NUM_THREADS=1`, `MKL_NUM_THREADS=1`, `PYTHONHASHSEED=0`). Measured runs: 13.7 minutes on a 4-core CPU and 19.7 minutes on an 8-core CPU.
 - **Full Retraining from Raw Data (Optional):**
   - `1 m` 3DEP tile streaming (`scarp_1m.py`): ~4–6 hours on 1× T4/A100 GPU with CuPy (or ~24 CPU-hours across 8+ workers; resumable per tile).
   - `LidarSeg-20m` (`L4` 4 seeds + `Loff4` 4 seeds, 3,000 steps/fold): ~1.5 hours/seed on 1× A100 GPU (~4 hours/seed on T4).
@@ -74,7 +74,7 @@ Key pillars of our approach:
    ```bash
    pip install gdown
    gdown "https://drive.google.com/uc?id=1biXwFgcMZytSt-XYSLcjC5BpiXZy2VGZ" -O doe-gems-prize-repro-data.zip
-   sha256sum doe-gems-prize-repro-data.zip
+   python -c "import hashlib; h=hashlib.sha256(); f=open('doe-gems-prize-repro-data.zip','rb'); [h.update(c) for c in iter(lambda: f.read(1048576), b'')]; print(h.hexdigest())"
    unzip doe-gems-prize-repro-data.zip
    ```
 
@@ -85,7 +85,7 @@ Key pillars of our approach:
        --out ./outputs/submission_id333234_newonly.tif \
        --verify-determinism
    ```
-   `reproduce_id333234.py` executes `gems_repro.assembly.verify.verify_submission_geotiff`, asserting `3730 x 3292` `float32`, `EPSG:32611`, `NaN` nodata, `deflate`, `{0.0, 1.0}` binary values, `0` pixels on known faults/outside area/flat basin floors/incised river trenches, exact pixel count **`22,321`**, and exact SHA-256 **`2eb5c9fc58c62c4d9acfe7219007cd8bc2edcdc05f75f8e1ebe6b39a2d42a5a0`**.
+   `reproduce_id333234.py` executes `gems_repro.assembly.verify.verify_submission_geotiff`, asserting `3730 x 3292` `float32`, `EPSG:32611`, `NaN` nodata, `deflate`, `{0.0, 1.0}` binary values, `0` pixels on known faults/outside area/flat basin floors/incised river trenches, exact pixel count **`22,321`**, uncompressed pixel SHA-256 **`04bc32d52c2c3af7208fcadd4f9afccf83469e785eb67144be9371505b121320`**, and file SHA-256 **`2eb5c9fc58c62c4d9acfe7219007cd8bc2edcdc05f75f8e1ebe6b39a2d42a5a0`**. The writer recompresses DEFLATE strips with zlib level 6 so that file hash does not depend on whether GDAL uses libdeflate. Assembly reads the staged proposal-layer GeoTIFFs in `data/proposals_and_labels/base_layers/` and the measured-subset masks in `measured_subsets/`. It does not read the intermediate `127`–`210` submission GeoTIFFs.
 
 2. **Predicting on New Study Regions (`predict_new_region.py`):**
    ```bash

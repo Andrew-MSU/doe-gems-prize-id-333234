@@ -4,11 +4,12 @@ End-to-end deterministic code repository reproducing our selected submission **`
 
 **DrivenData code link:** <https://github.com/Andrew-TraverseMT/doe-gems-prize-id-333234>
 
-- **Target Grid:** `3730 x 3292` cells at `100 m` resolution (`EPSG:32611`), `float32` binary values in `{0.0, 1.0}`, `0.0` on known USGS/INGENIOUS faults and outside the study boundary, `NaN` nodata tag, `deflate` compression.
-- **Exact Output Checksum (`id-333234`):**
+- **Target Grid:** `3730 x 3292` cells at `100 m` resolution (`EPSG:32611`), `float32` binary values in `{0.0, 1.0}`, `0.0` on known USGS/INGENIOUS faults and outside the study boundary, `NaN` nodata tag, `deflate` compression (zlib level 6).
+- **Exact Output Check (`id-333234`):**
   - Pixels: **`22,321`**
-  - SHA-256: **`2eb5c9fc58c62c4d9acfe7219007cd8bc2edcdc05f75f8e1ebe6b39a2d42a5a0`**
-- **100% Code-Generated & Deterministic:** Zero hand-drawn, hand-deleted, or hand-trimmed pixels enter the output map, and zero pre-baked intermediate submission GeoTIFFs are loaded—every stage runs deterministically in Python with zero machine-specific paths.
+  - Uncompressed pixel SHA-256 (row-major little-endian `float32`): **`04bc32d52c2c3af7208fcadd4f9afccf83469e785eb67144be9371505b121320`**
+  - File SHA-256: **`2eb5c9fc58c62c4d9acfe7219007cd8bc2edcdc05f75f8e1ebe6b39a2d42a5a0`**
+- **Deterministic assembly from staged inputs.** The map is rendered in Python from competition rasters, disclosed external vectors, terrain fields, out-of-fold neural arrays, strand tables, and the checksummed proposal-layer and measured-subset GeoTIFFs in the data bundle. Those layers live under `data/proposals_and_labels/base_layers/` (including `B1_0p3419_base.tif` and `known_fault_model_3run_mean_lines.tif`) and `data/proposals_and_labels/measured_subsets/`. Paths resolve from `--data-dir` or `$GEMS_DATA_DIR`. The package has no machine-specific absolute paths.
 
 ---
 
@@ -32,7 +33,7 @@ End-to-end deterministic code repository reproducing our selected submission **`
 │   ├── config.py                      # Centralized DataPaths (--data-dir / $GEMS_DATA_DIR)
 │   ├── io_utils.py                    # GeoTIFF reader/writer & SHA-256 helpers
 │   ├── features/                      # Stage 1: External data download, vector rasterization, 1m/10m/20m lidar & geomorphic masks
-│   ├── proposals/                     # Stage 2: Strand centerline/shift/dash operators & upstream proposal generators (P5, Humanstyle, Argon)
+│   ├── proposals/                     # Stage 2: Strand centerline, shift, and dash operators used by assembly
 │   ├── models/                        # Stage 3: 4-fold 25.6-km block-CV U-Nets (FaultSeg-100m, LidarSeg-20m L4/Loff4, 16-ch PU_Sharp, ScarpNet-4m)
 │   ├── calibration/                   # Stage 4: Lidar terrain/geometry trace filters, 5-fold LightGBM strand ranker, & scarp-toe placement chain
 │   └── assembly/                      # Stage 5: Canyon T-spur pruning, multi-modal belt assembly, & DrivenData GeoTIFF verifier
@@ -70,9 +71,13 @@ Or fetch directly from the command line (e.g., on a headless Linux server) using
 pip install gdown
 gdown "https://drive.google.com/uc?id=1biXwFgcMZytSt-XYSLcjC5BpiXZy2VGZ" -O doe-gems-prize-repro-data.zip
 
-sha256sum doe-gems-prize-repro-data.zip   # expects fcf02027920d96d88dfb7d4c3d581036b302f63797d32ed0a578996454a46d72
+# Same command on Linux, macOS, and Windows. Expects
+# fcf02027920d96d88dfb7d4c3d581036b302f63797d32ed0a578996454a46d72
+python -c "import hashlib; h=hashlib.sha256(); f=open('doe-gems-prize-repro-data.zip','rb'); [h.update(c) for c in iter(lambda: f.read(1048576), b'')]; print(h.hexdigest())"
 unzip doe-gems-prize-repro-data.zip
 ```
+
+`sha256sum` (Linux), `shasum -a 256` (macOS), and PowerShell `Get-FileHash -Algorithm SHA256` print the same digest when those tools are installed.
 
 ```text
 data/
@@ -110,13 +115,15 @@ data/
     └── measured_subsets/
 ```
 
-### 3. Run One-Command Deterministic Reproduction & Verification (~12–15 min on CPU)
+### 3. Run One-Command Deterministic Reproduction & Verification (~14–20 min on CPU)
 
 ```bash
 python reproduce_id333234.py \
     --data-dir ./data \
     --out ./outputs/submission_id333234_newonly.tif
 ```
+
+`reproduce_id333234.py` checks the grid, CRS, transform, dtype, `NaN` nodata, deflate compression, binary values, known-fault and study-area constraints, the **`22,321`** pixel count, the uncompressed pixel SHA-256, and the file SHA-256. Current rasterio wheels (1.5.x with GDAL 3.12) compress DEFLATE with libdeflate, whose bytes differ from the zlib level-6 strips in the published file even when every pixel matches. The writer recompresses those strips with zlib level 6, so the file hash stays `2eb5c9fc...` across those builds. The script sets `OMP_NUM_THREADS=1` and `MKL_NUM_THREADS=1`. With those settings the command took **13.7 minutes** on a 4-core CPU and **19.7 minutes** on an 8-core CPU. Wall time follows single-core speed.
 
 To run two independent passes from scratch and assert byte-for-byte determinism (`Pass 1 == Pass 2 == 2eb5c9fc...`):
 

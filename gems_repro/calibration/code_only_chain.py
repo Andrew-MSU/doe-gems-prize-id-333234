@@ -404,8 +404,11 @@ def build_chain_to_203_and_210_diffs(
     loff_12k: np.ndarray,
     nbmg_100m: np.ndarray,
 ) -> dict[str, np.ndarray]:
-    """Rebuild `m188`, `m191`, `m201`, `m202`, `m203`, `come210`, `gone210`, `crest_rule`, `drain_mask`, `shape_mask`
-    purely in Python without reading any pre-baked `127..210` submission GeoTIFFs.
+    """Rebuild `m188`, `m191`, `m201`, `m202`, `m203`, `come210`, `gone210`, `crest_rule`, `drain_mask`, `shape_mask`.
+
+    Strand geometry is rendered in Python. Proposal-layer rasters already stored in
+    `paths.base_layers_dir` (for example `B1_0p3419_base.tif`) are read as staged
+    inputs. The intermediate `127`–`210` submission GeoTIFFs are not read.
     """
     scored = valid & ~known
     H, W = known.shape
